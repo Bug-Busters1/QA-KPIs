@@ -8,7 +8,7 @@ QA Assistant System & Smart AI-Powered Bug Triage
 | Team | Bug-Busters1 |
 | Track | DEPI Software Tester (ONL5_SWD6_S1) |
 | Prepared by | Ahmed Omar - Project Manager / Scrum Master |
-| Version / date | 2.0 - 2 December 2026 (replaces the 14-case register in `QA-KPIs/TEST_CASES.md`) |
+| Version / date | 2.1 - 3 December 2026 |
 | Scope | 65 test cases across 8 areas, traced to the functional requirements in the qa-ai-bug-triage README |
 | Build under test | MVP build qa-ai-bug-triage-3af789d1 - FastAPI backend, React frontend, SQLite |
 
@@ -55,7 +55,7 @@ Where an old scheme is still quoted, section 5 maps every old ID to its register
 | Blocked | The feature the case tests does not exist in the build under test, so the case could not be executed at all. The reason names the missing capability. Blocked is not a failure of the code under test; it is a gap in scope. |
 | Not run | The feature exists but the case has not been executed yet, or the test needs an environment or tool the team has not used (a load generator, three browsers, a forced AI outage). The reason says which. |
 
-A case covered by both a manual and an automated run takes the worse of the two results. A case that passes by hand but fails in the suite is recorded as Fail, because the suite found a real difference.
+A case covered by both a manual and an automated run takes the worse of the two results. A case that passes by hand but fails in the suite is recorded as Fail, because the suite found a real difference. A result recorded before a defect was fixed stays in its column as the record of that run, and the status follows the most recent run.
 
 Type records how the case is checked: `Manual`, `Automated`, or `Manual + automated` where both a manual pass and an automated test cover it.
 
@@ -76,7 +76,7 @@ Type records how the case is checked: `Manual`, `Automated`, or `Manual + automa
 | TC-BUG-01 | Create a complete bug report through the API | Bug | FR-BUG-01 | Manual + automated | TC-01 Pass | TC-A02 Pass | Pass |
 | TC-BUG-02 | Create a bug report through the UI form | Bug | FR-BUG-01 | Manual | TC-02 Pass | - | Pass |
 | TC-BUG-03 | Reject a report that is missing required fields | Bug | FR-BUG-01 | Manual + automated | TC-15 Pass | TC-A03 Pass, TC-A18 Pass | Pass |
-| TC-BUG-04 | Reject a whitespace-only title and description | Bug | FR-BUG-01 | Manual + automated | TC-16 Fail | TC-A20 Fail | Fail - D-01 open (blank bug accepted) |
+| TC-BUG-04 | Reject a whitespace-only title and description | Bug | FR-BUG-01 | Manual + automated | TC-16 Fail | TC-A20 Pass | Pass - re-run 3 December, D-01 fixed |
 | TC-BUG-05 | Enforce the 200-character title boundary | Bug | FR-BUG-01 | Manual + automated | TC-17 Pass | TC-A19 Pass | Pass |
 | TC-BUG-06 | Store Arabic text and a long description unchanged | Bug | FR-BUG-01 | Manual | TC-18 Pass | - | Pass |
 | TC-BUG-07 | Edit the details of an existing bug | Bug | FR-BUG-01 | Manual | - | - | Blocked - no edit endpoint |
@@ -88,7 +88,7 @@ Type records how the case is checked: `Manual`, `Automated`, or `Manual + automa
 | TC-BUG-13 | Search bugs by keyword, case-insensitively | Bug | FR-BUG-03 | Manual + automated | TC-21 Pass | TC-A14 Pass | Pass |
 | TC-BUG-14 | Filter by status, severity and review state, alone and combined | Bug | FR-BUG-03 | Manual + automated | TC-21 Pass | TC-A15 Pass | Pass |
 | TC-BUG-15 | Search with no match returns an empty state, not an error | Bug | FR-BUG-03 | Manual + automated | TC-21 Pass | TC-A14 Pass | Pass |
-| TC-BUG-16 | Treat a literal% in a search term as a character | Bug | FR-BUG-03 | Automated | - | TC-A17 Fail | Fail - D-02 open (unescaped%) |
+| TC-BUG-16 | Treat a literal% in a search term as a character | Bug | FR-BUG-03 | Automated | - | TC-A17 Pass | Pass - re-run 3 December, fixed |
 | TC-BUG-17 | Reject an invalid status, severity or review filter | Bug | FR-BUG-03 | Automated | - | TC-A16 Pass | Pass |
 | TC-BUG-18 | List is empty on a fresh database and ordered newest first | Bug | FR-BUG-03 | Automated | - | TC-A13 Pass | Pass |
 | TC-AI-01 | The AI analyses a new report and the result is stored with the bug | AI | FR-AI-01 | Manual + automated | TC-01 Pass | TC-A02 Pass | Pass |
@@ -266,8 +266,8 @@ Every functional requirement in the README has at least one case. The status col
 | FR-AUTH-01 | 6 | 0 | 0 | 6 | 0 | No |
 | FR-AUTH-02 | 3 | 0 | 0 | 3 | 0 | No |
 | FR-AUTH-03 | 1 | 0 | 0 | 1 | 0 | No |
-| FR-BUG-01 | 8 | 6 | 1 | 1 | 0 | Partly |
-| FR-BUG-03 | 7 | 6 | 1 | 0 | 0 | Yes |
+| FR-BUG-01 | 8 | 7 | 0 | 1 | 0 | Partly |
+| FR-BUG-03 | 7 | 7 | 0 | 0 | 0 | Yes |
 | FR-BUG-02 | 3 | 2 | 0 | 1 | 0 | Partly |
 | FR-AI-01 | 5 | 4 | 0 | 0 | 1 | Partly |
 | FR-AI-02 | 3 | 3 | 0 | 0 | 0 | Yes |
@@ -291,15 +291,15 @@ Every functional requirement in the README has at least one case. The status col
 
 ## 7. Notes on individual cases
 
-TC-BUG-04 (whitespace-only title). M5 case TC-16 and M6 test TC-A20 both fail. Three or five spaces pass the minimum-length rule and produce an empty bug that goes into the review queue. The browser form blocks it, so the defect is in the API only. Logged as D-01, Medium.
+TC-BUG-04 (whitespace-only title). M5 case TC-16 and M6 test TC-A20 both failed on 26 November. Three or five spaces passed the minimum-length rule and produced an empty bug that went into the review queue. The browser form blocked it, so the defect was in the API only. Logged as D-01 in the M5 report, Medium. Fixed on 3 December: the fields are trimmed before validation, and TC-A20 passes.
 
-TC-BUG-16 (literal % in search). M6 test TC-A17 fails: the search text goes into a LIKE pattern unescaped, so `q=%` returns every bug. Logged as D-02, Low. M5 did not test this, so the failure comes from the automated run alone.
+TC-BUG-16 (literal % in search). M6 test TC-A17 failed on 26 November: the search text went into a LIKE pattern unescaped, so `q=%` returned every bug. Logged as D-02 in the M6 report, Low. M5 did not test this, so the failure came from the automated run alone. Fixed on 3 December: the search term is escaped before it reaches the pattern, and TC-A17 passes.
 
 TC-REV-06 (accept after edit). This is the one place where M5 and M6 disagree about the same behaviour. M6 test TC-A26 passes because it asserts what the code does: a second accept overwrites the reviewer's edited values with the AI values. M5 logged that behaviour as defect D-03, Medium, because it silently discards a human decision. The case is recorded as Fail here: a passing test is not evidence that the behaviour is right. Either the behaviour gets fixed, or the requirement is written down as intended and D-03 is closed as by design. Until one of those happens the row stays Fail.
 
 TC-AI-14 (AI outage). Neither report exercised an AI failure. The build runs a local model with the LLM hook disabled, so there is no service to take down; the case stays Not run rather than Pass by inference.
 
-TC-AUTH-08 (anonymous access). M5 recorded this as Blocked, and the reason is stronger than "not built": all seven API operations answer without credentials and the OpenAPI document declares no security scheme, so any client can read, create, re-triage and close bugs. Logged as D-02, High, and carried as a known gap.
+TC-AUTH-08 (anonymous access). M5 recorded this as Blocked, and the reason is stronger than "not built": all seven API operations answer without credentials and the OpenAPI document declares no security scheme, so any client can read, create, re-triage and close bugs. Logged as D-02 in the M5 report, High, and carried as a known gap.
 
 TC-DASH-03 (charts). The statistics endpoint returns `by_severity` and `by_category`, but nothing draws them and no chart endpoint exists. Blocked, not Fail: the data is there, the feature is not.
 
@@ -309,9 +309,9 @@ TC-DASH-03 (charts). The statistics endpoint returns `by_severity` and `by_categ
 | :--- | :--- | :--- |
 | M3 - Testing, Validation & UAT Plan (29 Oct) | The planned cases and the requirement traceability | The case list and IDs. Its 40 cases are the spine of this register: 21 of them carry an execution result, 15 are Blocked and 4 are Not run. The other 25 rows are cases added from M5 and M6 for behaviour M3 did not plan separately (the UI form, boundary and edge cases, read by ID, filter validation, the health check, and the status and review paths). |
 | M5 - Manual Test Execution Report (19 Nov) | The manual evidence: 25 cases, 21 Pass, 1 Fail, 3 Blocked, 6 defects | The Manual result column, one to one, with the M5 ID preserved in section 5.1. |
-| M6 - Automation Test Report (26 Nov) | The automated evidence: 37 tests, 35 Pass, 2 Fail, 92% line coverage | The Automated test column, one to many where a test covers a case already covered by hand, with the M6 ID preserved in section 5.2. |
+| M6 - Automation Test Report (26 Nov, re-run 3 Dec) | The automated evidence: 37 tests, 37 Pass, 0 Fail, 92% line coverage. The 26 November run of 35 Pass and 2 Fail is kept in its Appendix A.3 | The Automated test column, one to many where a test covers a case already covered by hand, with the M6 ID preserved in section 5.2. |
 
-The two reports are not rewritten and their numbers still stand on their own terms: M5 reports 25 manual cases with a 95.5% pass rate over executed cases, M6 reports 37 automated tests with a 94.6% pass rate. Those are different populations, which is why they looked contradictory. Here they are two columns of the same table.
+The two reports are not rewritten and their numbers still stand on their own terms: M5 reports 25 manual cases with a 95.5% pass rate over executed cases, M6 reports 37 automated tests, 35 Pass and 2 Fail on 26 November and 37 Pass on the 3 December re-run. Those are different populations, which is why they looked contradictory. Here they are two columns of the same table.
 
 ## 9. Where the sources contradicted each other
 
@@ -326,4 +326,4 @@ The two reports are not rewritten and their numbers still stand on their own ter
 
 ---
 
-*Prepared by Ahmed Omar - Project Manager / Scrum Master, Bug-Busters1. Results in this register come from the M5 manual execution report (19 November 2026) and the M6 automation report (26 November 2026); the case list comes from the M3 test plan (29 October 2026).*
+*Prepared by Ahmed Omar - Project Manager / Scrum Master, Bug-Busters1. Results in this register come from the M5 manual execution report (19 November 2026) and the M6 automation report (26 November 2026, re-run 3 December 2026); the case list comes from the M3 test plan (29 October 2026).*
