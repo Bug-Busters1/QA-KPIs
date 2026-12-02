@@ -133,27 +133,27 @@ Type records how the case is checked: `Manual`, `Automated`, or `Manual + automa
 
 | Status | Cases | Share of all cases |
 | :--- | ---: | ---: |
-| Pass | 41 | 63.1% |
-| Fail | 3 | 4.6% |
+| Pass | 43 | 66.2% |
+| Fail | 1 | 1.5% |
 | Blocked | 17 | 26.2% |
 | Not run | 4 | 6.2% |
 | Total | 65 | 100% |
 
-Executed cases: 44 of 65. Pass rate over executed cases: 93.2% (41 of 44). Pass rate over all cases: 63.1%.
+Executed cases: 44 of 65. Pass rate over executed cases: 97.7% (43 of 44). Pass rate over all cases: 66.2%. The shares are rounded and add to 100.1%.
 
 ### 4.2 Counts by area
 
 | Area | Cases | Pass | Fail | Blocked | Not run |
 | :--- | ---: | ---: | ---: | ---: | ---: |
 | Auth | 10 | 0 | 0 | 10 | 0 |
-| Bug | 18 | 14 | 2 | 2 | 0 |
+| Bug | 18 | 16 | 0 | 2 | 0 |
 | AI | 16 | 15 | 0 | 0 | 1 |
 | Test cases | 4 | 0 | 0 | 4 | 0 |
 | Dashboard | 5 | 4 | 0 | 1 | 0 |
 | Review | 6 | 4 | 1 | 0 | 1 |
 | Non-functional | 3 | 1 | 0 | 0 | 2 |
 | System | 3 | 3 | 0 | 0 | 0 |
-| Total | 65 | 41 | 3 | 17 | 4 |
+| Total | 65 | 43 | 1 | 17 | 4 |
 
 ## 5. Cross-reference to the old ID schemes
 
