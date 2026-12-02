@@ -1,6 +1,6 @@
 # Unified Test-Case Register
 
-**QA Assistant System & Smart AI-Powered Bug Triage**
+QA Assistant System & Smart AI-Powered Bug Triage
 
 | Field | Value |
 | :--- | :--- |
@@ -12,11 +12,9 @@
 | Scope | 65 test cases across 8 areas, traced to the functional requirements in the qa-ai-bug-triage README |
 | Build under test | MVP build qa-ai-bug-triage-3af789d1 - FastAPI backend, React frontend, SQLite |
 
----
-
 ## 1. Why this file exists
 
-Before this register the project had four test-case documents that disagreed with each other:
+Four test-case documents existed before this one, and they disagreed with each other:
 
 | Document | What it held | Problem |
 | :--- | :--- | :--- |
@@ -25,17 +23,13 @@ Before this register the project had four test-case documents that disagreed wit
 | M5 manual execution report (19 November) | 25 executed cases, IDs `TC-01` to `TC-25` | Real results, but IDs that map to nothing else |
 | M6 automation report (26 November) | 37 automated tests, IDs `TC-A01` to `TC-A37` | Real results, third ID scheme, no link to the manual cases |
 
-Read side by side they looked like four different test efforts with four different outcomes. This file is the
-single register. It keeps one row per distinct testable behaviour, gives every row one stable ID, and records
-the manual result from M5 and the automated test from M6 against that row.
+Read side by side they looked like four different test efforts with four different outcomes. They were not. I merged them into this file: one row per distinct testable behaviour, one stable ID per row, with the manual result from M5 and the automated test from M6 recorded against that row.
 
-**This file supersedes `QA-KPIs/TEST_CASES.md`.** That file should be replaced by this one; the M3, M5 and M6
-reports stay as they are, as the evidence behind the results recorded here.
+This file supersedes `QA-KPIs/TEST_CASES.md`. That file should be replaced by this one. The M3, M5 and M6 reports stay as they are, as the evidence behind the results recorded here.
 
 ## 2. ID scheme
 
-`TC-<AREA>-<NN>`, for example `TC-AI-04`. The area prefix groups the register by module and never changes once
-assigned, so an ID can be quoted in a defect, a report or a commit message and still resolve here.
+`TC-<AREA>-<NN>`, for example `TC-AI-04`. The area prefix groups the register by module and never changes once assigned, so an ID quoted in a defect, a report or a commit message still resolves here.
 
 | Prefix | Area | Cases |
 | :--- | :--- | ---: |
@@ -48,109 +42,104 @@ assigned, so an ID can be quoted in a defect, a report or a commit message and s
 | `TC-NFR-` | Non-functional | 3 |
 | `TC-SYS-` | System | 3 |
 
-Numbers are sequential within an area and are never reused or renumbered. A case that is withdrawn is marked
-withdrawn rather than deleted, so the gaps stay visible.
+Numbers run in sequence inside an area and are never reused or renumbered. A withdrawn case is marked withdrawn rather than deleted, so the gaps stay visible.
 
-Where the old schemes are still quoted, section 5 maps every old ID to its register ID: M5 `TC-01` to `TC-25`,
-M6 `TC-A01` to `TC-A37`, and the 14 `QA-KPIs` IDs. The M3 IDs are kept as they are, except `TC-TC-01` to
-`TC-TC-04`, which became `TC-TCM-01` to `TC-TCM-04` because `TC-TC` read as a typo.
+Where an old scheme is still quoted, section 5 maps every old ID to its register ID: M5 `TC-01` to `TC-25`, M6 `TC-A01` to `TC-A37`, and the 14 `QA-KPIs` IDs. The M3 IDs are kept as they are, with one exception: `TC-TC-01` to `TC-TC-04` became `TC-TCM-01` to `TC-TCM-04`, because `TC-TC` read as a typo.
 
 ## 3. Status definitions
 
 | Status | Meaning |
 | :--- | :--- |
-| **Pass** | The case was executed, by hand or by the automated suite, and the observed behaviour matched the expected result. The observation is recorded in M5 (API responses, status codes, screenshots) or in the M6 pytest run. |
-| **Fail** | The case was executed and the observed behaviour differed from the expected result. A defect ID is quoted in the status cell and the defect is open in M5 or M6. |
-| **Blocked** | The feature the case tests does not exist in the build under test, so the case could not be executed at all. The reason names the missing capability. Blocked is not a failure of the code under test; it is a gap in scope. |
-| **Not run** | The feature exists but the case has not been executed yet, or the test needs an environment or tool the team has not used (a load generator, three browsers, a forced AI outage). The reason says which. |
+| Pass | The case was executed, by hand or by the automated suite, and the observed behaviour matched the expected result. The observation is recorded in M5 (API responses, status codes, screenshots) or in the M6 pytest run. |
+| Fail | The case was executed and the observed behaviour differed from the expected result. A defect ID is quoted in the status cell and the defect is open in M5 or M6. |
+| Blocked | The feature the case tests does not exist in the build under test, so the case could not be executed at all. The reason names the missing capability. Blocked is not a failure of the code under test; it is a gap in scope. |
+| Not run | The feature exists but the case has not been executed yet, or the test needs an environment or tool the team has not used (a load generator, three browsers, a forced AI outage). The reason says which. |
 
-A case covered by both a manual and an automated run takes the worse of the two results: a case that passes by
-hand but fails in the automated suite is recorded as Fail, because the suite found a real difference.
+A case covered by both a manual and an automated run takes the worse of the two results. A case that passes by hand but fails in the suite is recorded as Fail, because the suite found a real difference.
 
-**Type** records how the case is checked: `Manual`, `Automated`, or `Manual + automated` where both a manual
-pass and an automated test cover it.
+Type records how the case is checked: `Manual`, `Automated`, or `Manual + automated` where both a manual pass and an automated test cover it.
 
 ## 4. Register
 
 | ID | Title | Area | Requirement | Type | Manual result (M5) | Automated test (M6) | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **TC-AUTH-01** | Register with valid data | Auth | FR-AUTH-01 | Manual | - | - | Blocked - no registration in the build |
-| **TC-AUTH-02** | Register with a duplicate email | Auth | FR-AUTH-01 | Manual | - | - | Blocked - no registration in the build |
-| **TC-AUTH-03** | Register with a weak password or an invalid email | Auth | FR-AUTH-01 | Manual | - | - | Blocked - no registration in the build |
-| **TC-AUTH-04** | Log in with valid credentials | Auth | FR-AUTH-01 | Manual | - | - | Blocked - no login route |
-| **TC-AUTH-05** | Log in with a wrong password | Auth | FR-AUTH-01 | Manual | - | - | Blocked - no login route |
-| **TC-AUTH-06** | A Tester cannot open admin or leader pages | Auth | FR-AUTH-02 | Manual | - | - | Blocked - no roles in the build |
-| **TC-AUTH-07** | A Developer sees only the actions allowed to that role | Auth | FR-AUTH-02 | Manual | - | - | Blocked - no roles in the build |
-| **TC-AUTH-08** | A protected endpoint refuses a call with no token or an expired token | Auth | FR-AUTH-02 | Manual | TC-23 Blocked | - | Blocked - anonymous access (D-02) |
-| **TC-AUTH-09** | Update the profile | Auth | FR-AUTH-03 | Manual | - | - | Blocked - no profile route |
-| **TC-AUTH-10** | Logout ends the session | Auth | FR-AUTH-01 | Manual | - | - | Blocked - no session to end |
-| **TC-BUG-01** | Create a complete bug report through the API | Bug | FR-BUG-01 | Manual + automated | TC-01 Pass | TC-A02 Pass | Pass |
-| **TC-BUG-02** | Create a bug report through the UI form | Bug | FR-BUG-01 | Manual | TC-02 Pass | - | Pass |
-| **TC-BUG-03** | Reject a report that is missing required fields | Bug | FR-BUG-01 | Manual + automated | TC-15 Pass | TC-A03 Pass, TC-A18 Pass | Pass |
-| **TC-BUG-04** | Reject a whitespace-only title and description | Bug | FR-BUG-01 | Manual + automated | TC-16 Fail | TC-A20 Fail | Fail - D-01 open (blank bug accepted) |
-| **TC-BUG-05** | Enforce the 200-character title boundary | Bug | FR-BUG-01 | Manual + automated | TC-17 Pass | TC-A19 Pass | Pass |
-| **TC-BUG-06** | Store Arabic text and a long description unchanged | Bug | FR-BUG-01 | Manual | TC-18 Pass | - | Pass |
-| **TC-BUG-07** | Edit the details of an existing bug | Bug | FR-BUG-01 | Manual | - | - | Blocked - no edit endpoint |
-| **TC-BUG-08** | Read a single bug by ID | Bug | FR-BUG-01 | Automated | - | TC-A11 Pass | Pass |
-| **TC-BUG-09** | Return 404 for an unknown bug ID and 422 for a malformed one | Bug | FR-BUG-03 | Manual + automated | TC-22 Pass | TC-A12 Pass, TC-A33 Pass | Pass |
-| **TC-BUG-10** | Move a bug through Open, Resolved and Closed | Bug | FR-BUG-02 | Manual + automated | TC-14 Pass | TC-A31 Pass | Pass |
-| **TC-BUG-11** | Reject an invalid status value | Bug | FR-BUG-02 | Automated | - | TC-A32 Pass | Pass |
-| **TC-BUG-12** | Block a status change the role is not allowed to make | Bug | FR-BUG-02 | Manual | - | - | Blocked - no roles in the build |
-| **TC-BUG-13** | Search bugs by keyword, case-insensitively | Bug | FR-BUG-03 | Manual + automated | TC-21 Pass | TC-A14 Pass | Pass |
-| **TC-BUG-14** | Filter by status, severity and review state, alone and combined | Bug | FR-BUG-03 | Manual + automated | TC-21 Pass | TC-A15 Pass | Pass |
-| **TC-BUG-15** | Search with no match returns an empty state, not an error | Bug | FR-BUG-03 | Manual + automated | TC-21 Pass | TC-A14 Pass | Pass |
-| **TC-BUG-16** | Treat a literal % in a search term as a character | Bug | FR-BUG-03 | Automated | - | TC-A17 Fail | Fail - D-02 open (unescaped %) |
-| **TC-BUG-17** | Reject an invalid status, severity or review filter | Bug | FR-BUG-03 | Automated | - | TC-A16 Pass | Pass |
-| **TC-BUG-18** | List is empty on a fresh database and ordered newest first | Bug | FR-BUG-03 | Automated | - | TC-A13 Pass | Pass |
-| **TC-AI-01** | The AI analyses a new report and the result is stored with the bug | AI | FR-AI-01 | Manual + automated | TC-01 Pass | TC-A02 Pass | Pass |
-| **TC-AI-02** | A live suggestion appears before submit and nothing is saved | AI | FR-AI-01 | Manual + automated | TC-03 Pass | TC-A07 Pass, TC-A34 Pass | Pass |
-| **TC-AI-03** | The AI suggests a severity and a priority | AI | FR-AI-02 | Manual + automated | TC-01 Pass | TC-A02 Pass | Pass |
-| **TC-AI-04** | Priority always matches severity (Critical P1 to Low P4) | AI | FR-AI-02 | Manual + automated | TC-04 Pass | TC-A35 Pass | Pass |
-| **TC-AI-05** | Crash and data-loss wording is escalated to Critical | AI | FR-AI-02 | Manual + automated | TC-05 Pass | TC-A04 Pass | Pass |
-| **TC-AI-06** | The AI assigns a category to the report | AI | FR-AI-03 | Manual + automated | TC-07 Pass | TC-A05 Pass, TC-A07 Pass | Pass |
-| **TC-AI-07** | A security report is classified Security and routed to the Security Team | AI | FR-AI-06 | Manual + automated | TC-06 Pass | TC-A04 Pass, TC-A35 Pass | Pass |
-| **TC-AI-08** | A UI/UX report is routed to the Frontend Team | AI | FR-AI-06 | Manual | TC-07 Pass | - | Pass |
-| **TC-AI-09** | A near-identical report is flagged as a possible duplicate | AI | FR-AI-04 | Manual + automated | TC-09 Pass | TC-A06 Pass, TC-A21 Pass, TC-A36 Pass | Pass |
-| **TC-AI-10** | An unrelated report is not flagged as a duplicate | AI | FR-AI-04 | Manual + automated | TC-10 Pass | TC-A06 Pass, TC-A22 Pass | Pass |
-| **TC-AI-11** | The duplicate list holds at most three matches, highest score first | AI | FR-AI-04 | Manual + automated | TC-09 Pass | TC-A23 Pass | Pass |
-| **TC-AI-12** | A summary is generated and capped at 240 characters | AI | FR-AI-05 | Manual | TC-08 Pass | - | Pass |
-| **TC-AI-13** | The AI suggests the developer or team to assign the bug to | AI | FR-AI-06 | Manual | TC-01 Pass | - | Pass |
-| **TC-AI-14** | If the AI service is down the bug is still saved and the user is told | AI | FR-AI-01 | Manual | - | - | Not run - AI outage not exercised |
-| **TC-AI-15** | A very long or empty description is handled without a crash | AI | FR-AI-01 | Manual | TC-18 Pass | - | Pass |
-| **TC-AI-16** | The triage preview rejects a title shorter than 3 characters | AI | FR-AI-01 | Automated | - | TC-A37 Pass | Pass |
-| **TC-TCM-01** | Create a test case | Test cases | FR-TC-01 | Manual | TC-25 Blocked | - | Blocked - module not built |
-| **TC-TCM-02** | Edit a test case | Test cases | FR-TC-01 | Manual | - | - | Blocked - module not built |
-| **TC-TCM-03** | Record a result of Pass, Fail or Blocked against a test case | Test cases | FR-TC-02 | Manual | - | - | Blocked - module not built |
-| **TC-TCM-04** | Link a test case to the bug it found | Test cases | FR-TC-03 | Manual | - | - | Blocked - module not built |
-| **TC-DASH-01** | Dashboard totals match the bug list | Dashboard | FR-DASH-01 | Manual + automated | TC-20 Pass | TC-A10 Pass, TC-A29 Pass | Pass |
-| **TC-DASH-02** | Open, in-progress and closed counters update as bugs change | Dashboard | FR-DASH-02 | Manual + automated | TC-20 Pass | TC-A29 Pass | Pass |
-| **TC-DASH-03** | Charts by severity and by category | Dashboard | FR-DASH-03 | Manual | TC-24 Blocked | - | Blocked - no charts in the build |
-| **TC-DASH-04** | The acceptance-rate KPI equals accepted divided by reviewed | Dashboard | FR-DASH-04 | Manual + automated | TC-20 Pass | TC-A30 Pass | Pass |
-| **TC-DASH-05** | An empty database shows zero counters and no rate | Dashboard | FR-DASH-01 | Manual + automated | TC-20 Pass | TC-A28 Pass | Pass |
-| **TC-REV-01** | The reviewer accepts the AI suggestion | Review | FR-REV-01 | Manual + automated | TC-11 Pass | TC-A24 Pass | Pass |
-| **TC-REV-02** | The reviewer edits the AI suggestion | Review | FR-REV-01 | Manual + automated | TC-12 Pass | TC-A25 Pass | Pass |
-| **TC-REV-03** | The final human decision is stored with the reviewer and the time | Review | FR-REV-02 | Manual + automated | TC-11 Pass | TC-A24 Pass | Pass |
-| **TC-REV-04** | Reviewer feedback is captured for AI evaluation | Review | FR-REV-03 | Manual | - | - | Not run - no feedback endpoint |
-| **TC-REV-05** | An edit review with no values is rejected | Review | FR-REV-01 | Manual + automated | TC-13 Pass | TC-A27 Pass | Pass |
-| **TC-REV-06** | A second accept after an edit does not discard the reviewer's decision | Review | FR-REV-02 | Manual + automated | TC-12 follow-up Fail | TC-A26 Pass | Fail - D-03 open (accept after edit) |
-| **TC-NFR-01** | Pages and API calls answer in under 2 s with 50 concurrent users | Non-functional | NFT-01 | Manual | - | - | Not run - no load test run |
-| **TC-NFR-02** | SQL injection and XSS payloads are stored and rendered as text | Non-functional | NFT-03 | Manual + automated | TC-19 Pass | TC-A04 Pass | Pass |
-| **TC-NFR-03** | Main flows behave the same in Chrome, Edge and Firefox | Non-functional | NFT-04 | Manual | - | - | Not run - Chrome only in M5 |
-| **TC-SYS-01** | Health endpoint returns status ok | System | &mdash; | Automated | - | TC-A01 Pass | Pass |
-| **TC-SYS-02** | An unknown route returns 404 and an unsupported method returns 405 | System | &mdash; | Automated | - | TC-A16 Pass | Pass |
-| **TC-SYS-03** | Malformed JSON is rejected with 422 | System | &mdash; | Automated | - | TC-A18 Pass | Pass |
+| TC-AUTH-01 | Register with valid data | Auth | FR-AUTH-01 | Manual | - | - | Blocked - no registration in the build |
+| TC-AUTH-02 | Register with a duplicate email | Auth | FR-AUTH-01 | Manual | - | - | Blocked - no registration in the build |
+| TC-AUTH-03 | Register with a weak password or an invalid email | Auth | FR-AUTH-01 | Manual | - | - | Blocked - no registration in the build |
+| TC-AUTH-04 | Log in with valid credentials | Auth | FR-AUTH-01 | Manual | - | - | Blocked - no login route |
+| TC-AUTH-05 | Log in with a wrong password | Auth | FR-AUTH-01 | Manual | - | - | Blocked - no login route |
+| TC-AUTH-06 | A Tester cannot open admin or leader pages | Auth | FR-AUTH-02 | Manual | - | - | Blocked - no roles in the build |
+| TC-AUTH-07 | A Developer sees only the actions allowed to that role | Auth | FR-AUTH-02 | Manual | - | - | Blocked - no roles in the build |
+| TC-AUTH-08 | A protected endpoint refuses a call with no token or an expired token | Auth | FR-AUTH-02 | Manual | TC-23 Blocked | - | Blocked - anonymous access (D-02) |
+| TC-AUTH-09 | Update the profile | Auth | FR-AUTH-03 | Manual | - | - | Blocked - no profile route |
+| TC-AUTH-10 | Logout ends the session | Auth | FR-AUTH-01 | Manual | - | - | Blocked - no session to end |
+| TC-BUG-01 | Create a complete bug report through the API | Bug | FR-BUG-01 | Manual + automated | TC-01 Pass | TC-A02 Pass | Pass |
+| TC-BUG-02 | Create a bug report through the UI form | Bug | FR-BUG-01 | Manual | TC-02 Pass | - | Pass |
+| TC-BUG-03 | Reject a report that is missing required fields | Bug | FR-BUG-01 | Manual + automated | TC-15 Pass | TC-A03 Pass, TC-A18 Pass | Pass |
+| TC-BUG-04 | Reject a whitespace-only title and description | Bug | FR-BUG-01 | Manual + automated | TC-16 Fail | TC-A20 Fail | Fail - D-01 open (blank bug accepted) |
+| TC-BUG-05 | Enforce the 200-character title boundary | Bug | FR-BUG-01 | Manual + automated | TC-17 Pass | TC-A19 Pass | Pass |
+| TC-BUG-06 | Store Arabic text and a long description unchanged | Bug | FR-BUG-01 | Manual | TC-18 Pass | - | Pass |
+| TC-BUG-07 | Edit the details of an existing bug | Bug | FR-BUG-01 | Manual | - | - | Blocked - no edit endpoint |
+| TC-BUG-08 | Read a single bug by ID | Bug | FR-BUG-01 | Automated | - | TC-A11 Pass | Pass |
+| TC-BUG-09 | Return 404 for an unknown bug ID and 422 for a malformed one | Bug | FR-BUG-03 | Manual + automated | TC-22 Pass | TC-A12 Pass, TC-A33 Pass | Pass |
+| TC-BUG-10 | Move a bug through Open, Resolved and Closed | Bug | FR-BUG-02 | Manual + automated | TC-14 Pass | TC-A31 Pass | Pass |
+| TC-BUG-11 | Reject an invalid status value | Bug | FR-BUG-02 | Automated | - | TC-A32 Pass | Pass |
+| TC-BUG-12 | Block a status change the role is not allowed to make | Bug | FR-BUG-02 | Manual | - | - | Blocked - no roles in the build |
+| TC-BUG-13 | Search bugs by keyword, case-insensitively | Bug | FR-BUG-03 | Manual + automated | TC-21 Pass | TC-A14 Pass | Pass |
+| TC-BUG-14 | Filter by status, severity and review state, alone and combined | Bug | FR-BUG-03 | Manual + automated | TC-21 Pass | TC-A15 Pass | Pass |
+| TC-BUG-15 | Search with no match returns an empty state, not an error | Bug | FR-BUG-03 | Manual + automated | TC-21 Pass | TC-A14 Pass | Pass |
+| TC-BUG-16 | Treat a literal% in a search term as a character | Bug | FR-BUG-03 | Automated | - | TC-A17 Fail | Fail - D-02 open (unescaped%) |
+| TC-BUG-17 | Reject an invalid status, severity or review filter | Bug | FR-BUG-03 | Automated | - | TC-A16 Pass | Pass |
+| TC-BUG-18 | List is empty on a fresh database and ordered newest first | Bug | FR-BUG-03 | Automated | - | TC-A13 Pass | Pass |
+| TC-AI-01 | The AI analyses a new report and the result is stored with the bug | AI | FR-AI-01 | Manual + automated | TC-01 Pass | TC-A02 Pass | Pass |
+| TC-AI-02 | A live suggestion appears before submit and nothing is saved | AI | FR-AI-01 | Manual + automated | TC-03 Pass | TC-A07 Pass, TC-A34 Pass | Pass |
+| TC-AI-03 | The AI suggests a severity and a priority | AI | FR-AI-02 | Manual + automated | TC-01 Pass | TC-A02 Pass | Pass |
+| TC-AI-04 | Priority always matches severity (Critical P1 to Low P4) | AI | FR-AI-02 | Manual + automated | TC-04 Pass | TC-A35 Pass | Pass |
+| TC-AI-05 | Crash and data-loss wording is escalated to Critical | AI | FR-AI-02 | Manual + automated | TC-05 Pass | TC-A04 Pass | Pass |
+| TC-AI-06 | The AI assigns a category to the report | AI | FR-AI-03 | Manual + automated | TC-07 Pass | TC-A05 Pass, TC-A07 Pass | Pass |
+| TC-AI-07 | A security report is classified Security and routed to the Security Team | AI | FR-AI-06 | Manual + automated | TC-06 Pass | TC-A04 Pass, TC-A35 Pass | Pass |
+| TC-AI-08 | A UI/UX report is routed to the Frontend Team | AI | FR-AI-06 | Manual | TC-07 Pass | - | Pass |
+| TC-AI-09 | A near-identical report is flagged as a possible duplicate | AI | FR-AI-04 | Manual + automated | TC-09 Pass | TC-A06 Pass, TC-A21 Pass, TC-A36 Pass | Pass |
+| TC-AI-10 | An unrelated report is not flagged as a duplicate | AI | FR-AI-04 | Manual + automated | TC-10 Pass | TC-A06 Pass, TC-A22 Pass | Pass |
+| TC-AI-11 | The duplicate list holds at most three matches, highest score first | AI | FR-AI-04 | Manual + automated | TC-09 Pass | TC-A23 Pass | Pass |
+| TC-AI-12 | A summary is generated and capped at 240 characters | AI | FR-AI-05 | Manual | TC-08 Pass | - | Pass |
+| TC-AI-13 | The AI suggests the developer or team to assign the bug to | AI | FR-AI-06 | Manual | TC-01 Pass | - | Pass |
+| TC-AI-14 | If the AI service is down the bug is still saved and the user is told | AI | FR-AI-01 | Manual | - | - | Not run - AI outage not exercised |
+| TC-AI-15 | A very long or empty description is handled without a crash | AI | FR-AI-01 | Manual | TC-18 Pass | - | Pass |
+| TC-AI-16 | The triage preview rejects a title shorter than 3 characters | AI | FR-AI-01 | Automated | - | TC-A37 Pass | Pass |
+| TC-TCM-01 | Create a test case | Test cases | FR-TC-01 | Manual | TC-25 Blocked | - | Blocked - module not built |
+| TC-TCM-02 | Edit a test case | Test cases | FR-TC-01 | Manual | - | - | Blocked - module not built |
+| TC-TCM-03 | Record a result of Pass, Fail or Blocked against a test case | Test cases | FR-TC-02 | Manual | - | - | Blocked - module not built |
+| TC-TCM-04 | Link a test case to the bug it found | Test cases | FR-TC-03 | Manual | - | - | Blocked - module not built |
+| TC-DASH-01 | Dashboard totals match the bug list | Dashboard | FR-DASH-01 | Manual + automated | TC-20 Pass | TC-A10 Pass, TC-A29 Pass | Pass |
+| TC-DASH-02 | Open, in-progress and closed counters update as bugs change | Dashboard | FR-DASH-02 | Manual + automated | TC-20 Pass | TC-A29 Pass | Pass |
+| TC-DASH-03 | Charts by severity and by category | Dashboard | FR-DASH-03 | Manual | TC-24 Blocked | - | Blocked - no charts in the build |
+| TC-DASH-04 | The acceptance-rate KPI equals accepted divided by reviewed | Dashboard | FR-DASH-04 | Manual + automated | TC-20 Pass | TC-A30 Pass | Pass |
+| TC-DASH-05 | An empty database shows zero counters and no rate | Dashboard | FR-DASH-01 | Manual + automated | TC-20 Pass | TC-A28 Pass | Pass |
+| TC-REV-01 | The reviewer accepts the AI suggestion | Review | FR-REV-01 | Manual + automated | TC-11 Pass | TC-A24 Pass | Pass |
+| TC-REV-02 | The reviewer edits the AI suggestion | Review | FR-REV-01 | Manual + automated | TC-12 Pass | TC-A25 Pass | Pass |
+| TC-REV-03 | The final human decision is stored with the reviewer and the time | Review | FR-REV-02 | Manual + automated | TC-11 Pass | TC-A24 Pass | Pass |
+| TC-REV-04 | Reviewer feedback is captured for AI evaluation | Review | FR-REV-03 | Manual | - | - | Not run - no feedback endpoint |
+| TC-REV-05 | An edit review with no values is rejected | Review | FR-REV-01 | Manual + automated | TC-13 Pass | TC-A27 Pass | Pass |
+| TC-REV-06 | A second accept after an edit does not discard the reviewer's decision | Review | FR-REV-02 | Manual + automated | TC-12 follow-up Fail | TC-A26 Pass | Fail - D-03 open (accept after edit) |
+| TC-NFR-01 | Pages and API calls answer in under 2 s with 50 concurrent users | Non-functional | NFT-01 | Manual | - | - | Not run - no load test run |
+| TC-NFR-02 | SQL injection and XSS payloads are stored and rendered as text | Non-functional | NFT-03 | Manual + automated | TC-19 Pass | TC-A04 Pass | Pass |
+| TC-NFR-03 | Main flows behave the same in Chrome, Edge and Firefox | Non-functional | NFT-04 | Manual | - | - | Not run - Chrome only in M5 |
+| TC-SYS-01 | Health endpoint returns status ok | System | - | Automated | - | TC-A01 Pass | Pass |
+| TC-SYS-02 | An unknown route returns 404 and an unsupported method returns 405 | System | - | Automated | - | TC-A16 Pass | Pass |
+| TC-SYS-03 | Malformed JSON is rejected with 422 | System | - | Automated | - | TC-A18 Pass | Pass |
 
 ### 4.1 Counts by status
 
 | Status | Cases | Share of all cases |
 | :--- | ---: | ---: |
-| Pass | 41 | 63.1 % |
-| Fail | 3 | 4.6 % |
-| Blocked | 17 | 26.2 % |
-| Not run | 4 | 6.2 % |
-| **Total** | **65** | **100 %** |
+| Pass | 41 | 63.1% |
+| Fail | 3 | 4.6% |
+| Blocked | 17 | 26.2% |
+| Not run | 4 | 6.2% |
+| Total | 65 | 100% |
 
-Executed cases: 44 of 65. Pass rate over executed cases: 93.2 % (41 of 44). Pass rate over all cases: 63.1 %.
+Executed cases: 44 of 65. Pass rate over executed cases: 93.2% (41 of 44). Pass rate over all cases: 63.1%.
 
 ### 4.2 Counts by area
 
@@ -164,7 +153,7 @@ Executed cases: 44 of 65. Pass rate over executed cases: 93.2 % (41 of 44). Pass
 | Review | 6 | 4 | 1 | 0 | 1 |
 | Non-functional | 3 | 1 | 0 | 0 | 2 |
 | System | 3 | 3 | 0 | 0 | 0 |
-| **Total** | **65** | **41** | **3** | **17** | **4** |
+| Total | 65 | 41 | 3 | 17 | 4 |
 
 ## 5. Cross-reference to the old ID schemes
 
@@ -218,7 +207,7 @@ Executed cases: 44 of 65. Pass rate over executed cases: 93.2 % (41 of 44). Pass
 | TC-A14 | Search hits title and description, case-insensitive | Pass | TC-BUG-13 |
 | TC-A15 | Review-state and severity filters use the human decision | Pass | TC-BUG-14 |
 | TC-A16 | Invalid filter values 422; unknown route 404; DELETE 405 | Pass | TC-BUG-17 |
-| TC-A17 | A % search matches only a literal % | Fail | TC-BUG-16 |
+| TC-A17 | A% search matches only a literal% | Fail | TC-BUG-16 |
 | TC-A18 | Seven invalid payloads and malformed JSON return 422 | Pass | TC-BUG-03 |
 | TC-A19 | 3 and 200 character titles accepted; optional fields default | Pass | TC-BUG-05 |
 | TC-A20 | Whitespace-only title is rejected with 422 | Fail | TC-BUG-04 |
@@ -270,9 +259,7 @@ Executed cases: 44 of 65. Pass rate over executed cases: 93.2 % (41 of 44). Pass
 
 ## 6. Requirement coverage
 
-Every functional requirement in the README has at least one case. The status column shows the worst result
-across that requirement's cases, which is what a reader needs to know: a requirement with one blocked case is
-not covered, however many of its other cases passed.
+Every functional requirement in the README has at least one case. The status column shows the worst result across that requirement's cases, which is the number a reader needs: a requirement with one blocked case is not covered, however many of its other cases passed.
 
 | Requirement | Cases | Pass | Fail | Blocked | Not run | Covered by execution |
 | :--- | ---: | ---: | ---: | ---: | ---: | :--- |
@@ -304,30 +291,17 @@ not covered, however many of its other cases passed.
 
 ## 7. Notes on individual cases
 
-**TC-BUG-04 (whitespace-only title).** M5 case TC-16 and M6 test TC-A20 both fail. A title of three or five
-spaces passes the minimum-length rule and creates an empty bug that then enters the review queue. The browser
-form blocks it, so the defect is in the API only. Logged as D-01, Medium.
+TC-BUG-04 (whitespace-only title). M5 case TC-16 and M6 test TC-A20 both fail. Three or five spaces pass the minimum-length rule and produce an empty bug that goes into the review queue. The browser form blocks it, so the defect is in the API only. Logged as D-01, Medium.
 
-**TC-BUG-16 (literal % in search).** M6 test TC-A17 fails: the search text goes into a LIKE pattern unescaped,
-so `q=%` returns every bug. Logged as D-02, Low. M5 did not test this, so the failure is recorded from the
-automated run alone.
+TC-BUG-16 (literal % in search). M6 test TC-A17 fails: the search text goes into a LIKE pattern unescaped, so `q=%` returns every bug. Logged as D-02, Low. M5 did not test this, so the failure comes from the automated run alone.
 
-**TC-REV-06 (accept after edit).** This is the one place where M5 and M6 disagree about the same behaviour.
-M6 test TC-A26 passes because it asserts what the code does: a second accept overwrites the reviewer's edited
-values with the AI values. M5 logged that behaviour as defect D-03, Medium, because it silently discards a
-human decision. The case is recorded as Fail here: the test passing is not evidence that the behaviour is
-correct. Either the behaviour is fixed, or the requirement is written down as intended and D-03 is closed as
-by design. Until one of those happens, the row stays Fail.
+TC-REV-06 (accept after edit). This is the one place where M5 and M6 disagree about the same behaviour. M6 test TC-A26 passes because it asserts what the code does: a second accept overwrites the reviewer's edited values with the AI values. M5 logged that behaviour as defect D-03, Medium, because it silently discards a human decision. The case is recorded as Fail here: a passing test is not evidence that the behaviour is right. Either the behaviour gets fixed, or the requirement is written down as intended and D-03 is closed as by design. Until one of those happens the row stays Fail.
 
-**TC-AI-14 (AI outage).** Neither report exercised an AI failure. The build runs a local model with the LLM
-hook disabled, so there is no service to take down; the case stays Not run rather than Pass by inference.
+TC-AI-14 (AI outage). Neither report exercised an AI failure. The build runs a local model with the LLM hook disabled, so there is no service to take down; the case stays Not run rather than Pass by inference.
 
-**TC-AUTH-08 (anonymous access).** M5 recorded this as Blocked, and the reason is stronger than 'not built':
-all seven API operations answer without credentials and the OpenAPI document declares no security scheme, so
-any client can read, create, re-triage and close bugs. Logged as D-02, High, and carried as a known gap.
+TC-AUTH-08 (anonymous access). M5 recorded this as Blocked, and the reason is stronger than "not built": all seven API operations answer without credentials and the OpenAPI document declares no security scheme, so any client can read, create, re-triage and close bugs. Logged as D-02, High, and carried as a known gap.
 
-**TC-DASH-03 (charts).** The statistics endpoint returns `by_severity` and `by_category`, but nothing draws
-them and no chart endpoint exists. Blocked, not Fail: the data is there, the feature is not.
+TC-DASH-03 (charts). The statistics endpoint returns `by_severity` and `by_category`, but nothing draws them and no chart endpoint exists. Blocked, not Fail: the data is there, the feature is not.
 
 ## 8. How this register relates to the M5 and M6 reports
 
@@ -335,12 +309,9 @@ them and no chart endpoint exists. Blocked, not Fail: the data is there, the fea
 | :--- | :--- | :--- |
 | M3 - Testing, Validation & UAT Plan (29 Oct) | The planned cases and the requirement traceability | The case list and IDs. Its 40 cases are the spine of this register: 21 of them carry an execution result, 15 are Blocked and 4 are Not run. The other 25 rows are cases added from M5 and M6 for behaviour M3 did not plan separately (the UI form, boundary and edge cases, read by ID, filter validation, the health check, and the status and review paths). |
 | M5 - Manual Test Execution Report (19 Nov) | The manual evidence: 25 cases, 21 Pass, 1 Fail, 3 Blocked, 6 defects | The Manual result column, one to one, with the M5 ID preserved in section 5.1. |
-| M6 - Automation Test Report (26 Nov) | The automated evidence: 37 tests, 35 Pass, 2 Fail, 92 % line coverage | The Automated test column, one to many where a test covers a case already covered by hand, with the M6 ID preserved in section 5.2. |
+| M6 - Automation Test Report (26 Nov) | The automated evidence: 37 tests, 35 Pass, 2 Fail, 92% line coverage | The Automated test column, one to many where a test covers a case already covered by hand, with the M6 ID preserved in section 5.2. |
 
-The two reports are not rewritten and their numbers still stand on their own terms: M5 reports 25 manual
-cases with a 95.5 % pass rate over executed cases, M6 reports 37 automated tests with a 94.6 % pass rate.
-Those are different populations, which is why they looked contradictory. In this register they are two
-columns of the same table.
+The two reports are not rewritten and their numbers still stand on their own terms: M5 reports 25 manual cases with a 95.5% pass rate over executed cases, M6 reports 37 automated tests with a 94.6% pass rate. Those are different populations, which is why they looked contradictory. Here they are two columns of the same table.
 
 ## 9. Where the sources contradicted each other
 
@@ -355,6 +326,4 @@ columns of the same table.
 
 ---
 
-*Prepared by Ahmed Omar - Project Manager / Scrum Master, Bug-Busters1. Results in this register come from the
-M5 manual execution report (19 November 2026) and the M6 automation report (26 November 2026); the case list
-comes from the M3 test plan (29 October 2026).*
+*Prepared by Ahmed Omar - Project Manager / Scrum Master, Bug-Busters1. Results in this register come from the M5 manual execution report (19 November 2026) and the M6 automation report (26 November 2026); the case list comes from the M3 test plan (29 October 2026).*
