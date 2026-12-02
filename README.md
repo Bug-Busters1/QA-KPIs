@@ -6,7 +6,7 @@
 [![Academic Year](https://img.shields.io/badge/Academic%20Year-2026%E2%80%932027-blue.svg)](https://github.com/Bug-Busters1)
 [![Team](https://img.shields.io/badge/Team-Bug%20Busters1-orange.svg)](https://github.com/Bug-Busters1)
 [![Supervisor](https://img.shields.io/badge/Supervisor-Ahmed%20Abd%20Elhafez-green.svg)](https://github.com/Bug-Busters1)
-[![QA Engineer](https://img.shields.io/badge/QA%20Engineer-Abd%20Elrahman%20Esmat-purple.svg)](https://github.com/Bug-Busters1)
+[![Backend Engineer](https://img.shields.io/badge/Backend%20Engineer-Abd%20Elrahman%20Esmat-purple.svg)](https://github.com/Bug-Busters1)
 
 *منصة ذكية متكاملة لإدارة اختبارات البرمجيات، تتبع العيوب، ورفع كفاءة الفرز باستخدام تقنيات الذكاء الاصطناعي.*
 
@@ -78,6 +78,8 @@
 يمكنك الاطلاع على تفاصيل مستندات الجودة والاختبار من خلال الملفات التالية المتاحة في المستودع:
 * 📊 **[KPIs Documentation](./README.md)** (هذا المستند الشامل)
 * 📋 **[Software Test Plan (STP)](./TEST_PLAN.md)** (خطة واختبارات السيستم التفصيلية)
+* 🧾 **[Unified test-case register (TEST_CASES.md)](./TEST_CASES.md)** (سجل موحد لكل حالات الاختبار ونتائجها)
+* 🧪 **[Testing deliverables (testing/)](./testing)** (تقارير M3 و M5 و M6 بصيغة Word و PDF)
 
 ---
 <div align="center">

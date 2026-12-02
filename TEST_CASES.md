@@ -25,7 +25,7 @@ Four test-case documents existed before this one, and they disagreed with each o
 
 Read side by side they looked like four different test efforts with four different outcomes. They were not. I merged them into this file: one row per distinct testable behaviour, one stable ID per row, with the manual result from M5 and the automated test from M6 recorded against that row.
 
-This file supersedes `QA-KPIs/TEST_CASES.md`. That file should be replaced by this one. The M3, M5 and M6 reports stay as they are, as the evidence behind the results recorded here.
+This file is the single register of test cases for the project. The M3, M5 and M6 reports stay as they are, as the evidence behind the results recorded here.
 
 ## 2. ID scheme
 
