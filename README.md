@@ -80,6 +80,7 @@
 * 📋 **[Software Test Plan (STP)](./TEST_PLAN.md)** (خطة واختبارات السيستم التفصيلية)
 * 🧾 **[Unified test-case register (TEST_CASES.md)](./TEST_CASES.md)** (سجل موحد لكل حالات الاختبار ونتائجها)
 * 🧪 **[Testing deliverables (testing/)](./testing)** (تقارير M3 و M5 و M6 بصيغة Word و PDF)
+* 💻 **[qa-ai-bug-triage](https://github.com/Bug-Busters1/qa-ai-bug-triage)** (كود الـ MVP ودليل التشغيل والتشغيل التجريبي)
 
 ---
 <div align="center">
