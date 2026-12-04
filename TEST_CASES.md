@@ -8,7 +8,7 @@ QA Assistant System & Smart AI-Powered Bug Triage
 | Team | Bug-Busters1 |
 | Track | DEPI Software Tester (ONL5_SWD6_S1) |
 | Prepared by | Ahmed Omar - Project Manager / Scrum Master |
-| Version / date | 2.2 - 4 December 2026 |
+| Version / date | 2.3 - 4 December 2026 |
 | Scope | 65 test cases across 8 areas, traced to the functional requirements in the qa-ai-bug-triage README |
 | Build under test | qa-ai-bug-triage main at 6db113b - FastAPI backend, React frontend, SQLite |
 
@@ -113,7 +113,7 @@ Type records how the case is checked: `Manual`, `Automated`, or `Manual + automa
 | TC-TCM-04 | Link a test case to the bug it found | Test cases | FR-TC-03 | Manual | - | - | Blocked - module not built |
 | TC-DASH-01 | Dashboard totals match the bug list | Dashboard | FR-DASH-01 | Manual + automated | TC-20 Pass | TC-A10 Pass, TC-A29 Pass | Pass |
 | TC-DASH-02 | Open, in-progress and closed counters update as bugs change | Dashboard | FR-DASH-02 | Manual + automated | TC-20 Pass | TC-A29 Pass | Pass |
-| TC-DASH-03 | Charts by severity and by category | Dashboard | FR-DASH-03 | Manual | TC-24 Blocked | - | Blocked - no charts in the build |
+| TC-DASH-03 | Charts by severity and by category | Dashboard | FR-DASH-03 | Manual | TC-24 Not run | - | Built, not re-executed. The dashboard now draws nine charts from `GET /api/analytics`. The earlier Blocked status was because no charts existed in the build; that reason no longer applies, and the case has not been executed against the charts since they landed |
 | TC-DASH-04 | The acceptance-rate KPI equals accepted divided by reviewed | Dashboard | FR-DASH-04 | Manual + automated | TC-20 Pass | TC-A30 Pass | Pass |
 | TC-DASH-05 | An empty database shows zero counters and no rate | Dashboard | FR-DASH-01 | Manual + automated | TC-20 Pass | TC-A28 Pass | Pass |
 | TC-REV-01 | The reviewer accepts the AI suggestion | Review | FR-REV-01 | Manual + automated | TC-11 Pass | TC-A24 Pass | Pass |
@@ -135,11 +135,11 @@ Type records how the case is checked: `Manual`, `Automated`, or `Manual + automa
 | :--- | ---: | ---: |
 | Pass | 43 | 66.2% |
 | Fail | 1 | 1.5% |
-| Blocked | 17 | 26.2% |
-| Not run | 4 | 6.2% |
+| Blocked | 16 | 24.6% |
+| Not run | 5 | 7.7% |
 | Total | 65 | 100% |
 
-Executed cases: 44 of 65. Pass rate over executed cases: 97.7% (43 of 44). Pass rate over all cases: 66.2%. The shares are rounded and add to 100.1%.
+Executed cases: 44 of 65. Pass rate over executed cases: 97.7% (43 of 44). Pass rate over all cases: 66.2%. The shares are rounded and add to 100.0%.
 
 ### 4.2 Counts by area
 
@@ -149,11 +149,11 @@ Executed cases: 44 of 65. Pass rate over executed cases: 97.7% (43 of 44). Pass 
 | Bug | 18 | 16 | 0 | 2 | 0 |
 | AI | 16 | 15 | 0 | 0 | 1 |
 | Test cases | 4 | 0 | 0 | 4 | 0 |
-| Dashboard | 5 | 4 | 0 | 1 | 0 |
+| Dashboard | 5 | 4 | 0 | 0 | 1 |
 | Review | 6 | 4 | 1 | 0 | 1 |
 | Non-functional | 3 | 1 | 0 | 0 | 2 |
 | System | 3 | 3 | 0 | 0 | 0 |
-| Total | 65 | 43 | 1 | 17 | 4 |
+| Total | 65 | 43 | 1 | 16 | 5 |
 
 ## 5. Cross-reference to the old ID schemes
 
@@ -184,7 +184,7 @@ Executed cases: 44 of 65. Pass rate over executed cases: 97.7% (43 of 44). Pass 
 | TC-21 | List view search and filters | Pass | TC-BUG-13 |
 | TC-22 | Unknown bug identifier | Pass | TC-BUG-09 |
 | TC-23 | Authentication and role-based access control | Blocked | TC-AUTH-08 |
-| TC-24 | Dashboard charts | Blocked | TC-DASH-03 |
+| TC-24 | Dashboard charts | Not run (built, not re-executed) | TC-DASH-03 |
 | TC-25 | Test-case management module | Blocked | TC-TCM-01 |
 
 ### 5.2 M6 automated tests (37 registered)
@@ -282,7 +282,7 @@ Every functional requirement in the README has at least one case. The status col
 | FR-TC-03 | 1 | 0 | 0 | 1 | 0 | No |
 | FR-DASH-01 | 2 | 2 | 0 | 0 | 0 | Yes |
 | FR-DASH-02 | 1 | 1 | 0 | 0 | 0 | Yes |
-| FR-DASH-03 | 1 | 0 | 0 | 1 | 0 | No |
+| FR-DASH-03 | 1 | 0 | 0 | 0 | 1 | No |
 | FR-DASH-04 | 1 | 1 | 0 | 0 | 0 | Yes |
 | FR-REV-01 | 3 | 3 | 0 | 0 | 0 | Yes |
 | FR-REV-02 | 2 | 1 | 1 | 0 | 0 | Yes |
@@ -303,13 +303,13 @@ TC-AI-14 (AI outage). Neither report exercised an AI failure. The build runs a l
 
 TC-AUTH-08 (anonymous access). M5 recorded this as Blocked, and the reason is stronger than "not built": all ten API operations answer without credentials and the OpenAPI document declares no security scheme, so any client can read, create, re-triage and close bugs. Logged as D-02 in the M5 report, High, and carried as a known gap.
 
-TC-DASH-03 (charts). The statistics endpoint returns `by_severity` and `by_category`, but nothing draws them and no chart endpoint exists. Blocked, not Fail: the data is there, the feature is not.
+TC-DASH-03 (charts). Built. The dashboard now draws nine charts from `GET /api/analytics`: status donut, severity, priority, bugs created over time, category, review funnel, duplicate detection, AI-vs-human agreement and AI confidence. The case was recorded as Blocked because nothing drew the `by_severity` and `by_category` data and no chart endpoint existed. That reason no longer applies, but the case has not been re-executed against the charts, so it is recorded as Not run, not as Pass.
 
 ## 8. How this register relates to the M5 and M6 reports
 
 | Report | What it owns | What this register takes from it |
 | :--- | :--- | :--- |
-| M3 - Testing, Validation & UAT Plan (29 Oct) | The planned cases and the requirement traceability | The case list and IDs. Its 40 cases are the spine of this register: 21 of them carry an execution result, 15 are Blocked and 4 are Not run. The other 25 rows are cases added from M5 and M6 for behaviour M3 did not plan separately (the UI form, boundary and edge cases, read by ID, filter validation, the health check, and the status and review paths). |
+| M3 - Testing, Validation & UAT Plan (29 Oct) | The planned cases and the requirement traceability | The case list and IDs. Its 40 cases are the spine of this register: 21 of them carry an execution result, 14 are Blocked and 5 are Not run. The other 25 rows are cases added from M5 and M6 for behaviour M3 did not plan separately (the UI form, boundary and edge cases, read by ID, filter validation, the health check, and the status and review paths). |
 | M5 - Manual Test Execution Report (19 Nov) | The manual evidence: 25 cases, 21 Pass, 1 Fail, 3 Blocked, 6 defects | The Manual result column, one to one, with the M5 ID preserved in section 5.1. |
 | M6 - Automation Test Report (26 Nov, re-run 3 Dec, re-run 4 Dec) | The automated evidence: 108 tests, 108 Pass, 0 Fail, 96% line coverage. The 37 M6 cases are the ones registered in section 5.2; the other 71 came in with the merged branch. The 26 November run of 35 Pass and 2 Fail is kept in its Appendix A.2 | The Automated test column, one to many where a test covers a case already covered by hand, with the M6 ID preserved in section 5.2. |
 
