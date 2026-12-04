@@ -8,9 +8,9 @@ QA Assistant System & Smart AI-Powered Bug Triage
 | Team | Bug-Busters1 |
 | Track | DEPI Software Tester (ONL5_SWD6_S1) |
 | Prepared by | Ahmed Omar - Project Manager / Scrum Master |
-| Version / date | 2.1 - 3 December 2026 |
+| Version / date | 2.2 - 4 December 2026 |
 | Scope | 65 test cases across 8 areas, traced to the functional requirements in the qa-ai-bug-triage README |
-| Build under test | MVP build qa-ai-bug-triage-3af789d1 - FastAPI backend, React frontend, SQLite |
+| Build under test | qa-ai-bug-triage main at 6db113b - FastAPI backend, React frontend, SQLite |
 
 ## 1. Why this file exists
 
@@ -187,7 +187,9 @@ Executed cases: 44 of 65. Pass rate over executed cases: 97.7% (43 of 44). Pass 
 | TC-24 | Dashboard charts | Blocked | TC-DASH-03 |
 | TC-25 | Test-case management module | Blocked | TC-TCM-01 |
 
-### 5.2 M6 automated tests (37)
+### 5.2 M6 automated tests (37 registered)
+
+These are the 37 cases the M6 report writes up by ID. The suite itself is 108 tests: the 71 that came in with the merged team branch (`test_analytics.py`, 16, and `test_demo_mode.py`, 55) pass with the rest, but they are not given register rows here.
 
 | M6 ID | What the test asserts | Result | Register ID |
 | :--- | :--- | :--- | :--- |
@@ -299,7 +301,7 @@ TC-REV-06 (accept after edit). This is the one place where M5 and M6 disagree ab
 
 TC-AI-14 (AI outage). Neither report exercised an AI failure. The build runs a local model with the LLM hook disabled, so there is no service to take down; the case stays Not run rather than Pass by inference.
 
-TC-AUTH-08 (anonymous access). M5 recorded this as Blocked, and the reason is stronger than "not built": all seven API operations answer without credentials and the OpenAPI document declares no security scheme, so any client can read, create, re-triage and close bugs. Logged as D-02 in the M5 report, High, and carried as a known gap.
+TC-AUTH-08 (anonymous access). M5 recorded this as Blocked, and the reason is stronger than "not built": all ten API operations answer without credentials and the OpenAPI document declares no security scheme, so any client can read, create, re-triage and close bugs. Logged as D-02 in the M5 report, High, and carried as a known gap.
 
 TC-DASH-03 (charts). The statistics endpoint returns `by_severity` and `by_category`, but nothing draws them and no chart endpoint exists. Blocked, not Fail: the data is there, the feature is not.
 
@@ -309,15 +311,15 @@ TC-DASH-03 (charts). The statistics endpoint returns `by_severity` and `by_categ
 | :--- | :--- | :--- |
 | M3 - Testing, Validation & UAT Plan (29 Oct) | The planned cases and the requirement traceability | The case list and IDs. Its 40 cases are the spine of this register: 21 of them carry an execution result, 15 are Blocked and 4 are Not run. The other 25 rows are cases added from M5 and M6 for behaviour M3 did not plan separately (the UI form, boundary and edge cases, read by ID, filter validation, the health check, and the status and review paths). |
 | M5 - Manual Test Execution Report (19 Nov) | The manual evidence: 25 cases, 21 Pass, 1 Fail, 3 Blocked, 6 defects | The Manual result column, one to one, with the M5 ID preserved in section 5.1. |
-| M6 - Automation Test Report (26 Nov, re-run 3 Dec) | The automated evidence: 37 tests, 37 Pass, 0 Fail, 92% line coverage. The 26 November run of 35 Pass and 2 Fail is kept in its Appendix A.3 | The Automated test column, one to many where a test covers a case already covered by hand, with the M6 ID preserved in section 5.2. |
+| M6 - Automation Test Report (26 Nov, re-run 3 Dec, re-run 4 Dec) | The automated evidence: 108 tests, 108 Pass, 0 Fail, 96% line coverage. The 37 M6 cases are the ones registered in section 5.2; the other 71 came in with the merged branch. The 26 November run of 35 Pass and 2 Fail is kept in its Appendix A.2 | The Automated test column, one to many where a test covers a case already covered by hand, with the M6 ID preserved in section 5.2. |
 
-The two reports are not rewritten and their numbers still stand on their own terms: M5 reports 25 manual cases with a 95.5% pass rate over executed cases, M6 reports 37 automated tests, 35 Pass and 2 Fail on 26 November and 37 Pass on the 3 December re-run. Those are different populations, which is why they looked contradictory. Here they are two columns of the same table.
+The two reports are not rewritten and their numbers still stand on their own terms: M5 reports 25 manual cases with a 95.5% pass rate over executed cases, M6 reports 108 automated tests: 35 Pass and 2 Fail on 26 November, 37 Pass on the 3 December re-run, and 108 Pass on 4 December once the team branch was merged. Those are different populations, which is why they looked contradictory. Here they are two columns of the same table.
 
 ## 9. Where the sources contradicted each other
 
 | Item | What one source says | What another says | Resolution here |
 | :--- | :--- | :--- | :--- |
-| Test-case count | M3 plan: 40 cases | M5: 25 cases. M6: 37 tests. QA-KPIs: 14 cases | 65 register rows: 40 planned cases, plus 25 executed behaviours that M3 did not plan separately, deduplicated where a manual case and an automated test check the same thing |
+| Test-case count | M3 plan: 40 cases | M5: 25 cases. M6: 108 tests, 37 of them registered. QA-KPIs: 14 cases | 65 register rows: 40 planned cases, plus 25 executed behaviours that M3 did not plan separately, deduplicated where a manual case and an automated test check the same thing |
 | Status vocabulary | QA-KPIs: all Pending | M5: Pass / Fail / Blocked | Pass / Fail / Blocked / Not run, defined in section 3. Pending is not used: a case is either executed or the reason it was not is recorded |
 | ID scheme | M3: `TC-AUTH-01`. M5: `TC-01`. M6: `TC-A01`. QA-KPIs: `TC_AUTH_01` | None of them agree | One scheme, `TC-<AREA>-<NN>`, with every old ID mapped in section 5 |
 | Accept after edit | M6: TC-A26 passes | M5: D-03, a Medium defect | Recorded as Fail (TC-REV-06) and flagged in section 7 as a behaviour decision for the team |
