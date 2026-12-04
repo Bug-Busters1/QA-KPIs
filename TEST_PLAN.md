@@ -2,6 +2,8 @@
 **Project Title:** QA Assistant System & Smart AI-Powered Bug Triage
 **Team Name:** Bug Busters1
 
+> **Note (4 December 2026):** this is the original test plan from M3. The stack that was actually built and tested is described in [`qa-ai-bug-triage/README_MVP.md`](https://github.com/Bug-Busters1/qa-ai-bug-triage/blob/main/README_MVP.md): React + Vite, FastAPI, SQLite, pytest and Postman. The environment line in section 3 still names the planned PostgreSQL/MySQL stack.
+
 
 ---
 
